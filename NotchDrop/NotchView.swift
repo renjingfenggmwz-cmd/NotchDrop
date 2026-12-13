@@ -148,9 +148,13 @@ struct NotchView: View {
                     vm.notchOpen(.drag)
                     vm.hapticSender.send()
                 } else if !isTargeted {
-                    // Close the notch when the dragged item leaves the area
+                    // Close the notch when the dragged item leaves the area,
+                    // but not when the drag started inside the notch
+                    // (a file or text card being dragged out of the tray).
                     let mouseLocation: NSPoint = NSEvent.mouseLocation
-                    if !vm.notchOpenedRect.insetBy(dx: vm.inset, dy: vm.inset).contains(mouseLocation) {
+                    if !vm.notchOpenedRect.insetBy(dx: vm.inset, dy: vm.inset).contains(mouseLocation),
+                       !vm.isDraggingOutOfPanel
+                    {
                         vm.notchClose()
                     }
                 }

@@ -18,6 +18,7 @@ extension NotchViewModel {
             .sink { [weak self] _ in
                 guard let self else { return }
                 let mouseLocation: NSPoint = NSEvent.mouseLocation
+                lastMouseDownLocation = mouseLocation
                 switch status {
                 case .opened:
                     // touch outside, close

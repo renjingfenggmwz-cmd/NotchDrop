@@ -74,6 +74,17 @@ class NotchViewModel: NSObject, ObservableObject {
     @Published var optionKeyPressed: Bool = false
     @Published var notchVisible: Bool = true
 
+    /// Where the left mouse button last went down (screen coordinates).
+    var lastMouseDownLocation: NSPoint = .zero
+
+    /// True while the user drags something that started inside the open panel,
+    /// such as a file or text card being dragged out of the tray.
+    var isDraggingOutOfPanel: Bool {
+        status == .opened
+            && NSEvent.pressedMouseButtons & 0x1 != 0
+            && notchOpenedRect.contains(lastMouseDownLocation)
+    }
+
     @PublishedPersist(key: "selectedLanguage", defaultValue: .system)
     var selectedLanguage: Language
 
