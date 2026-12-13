@@ -23,7 +23,7 @@ For Developers: You can use [NotchNotification](https://github.com/Lakr233/Notch
 
 ## 👀 Preview
 
-![Screenshot](./Resources/截屏2024-07-08%2003.14.34.png)
+![Screenshot of NotchDrop with text clips](./Resources/preview-text-clips.png)
 
 ## 🌟 Key Features
 
