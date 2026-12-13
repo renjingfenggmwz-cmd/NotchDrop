@@ -2,6 +2,19 @@
 
 Transform your MacBook's notch into a convenient file drop zone.
 
+> [!NOTE]
+> **This is a fork of [NotchDrop](https://github.com/Lakr233/NotchDrop) by [Lakr233](https://github.com/Lakr233).** All credit for the original app goes to its author. This fork is not the official version, and is not related to the App Store app.
+>
+> **What this fork adds: text clips**
+> - Drag text into the notch, or click **Paste**, to keep it as a text card.
+> - Turn on **Auto** (off by default) to keep everything you copy. Items from password managers are always skipped.
+> - Click a text card to copy it again. The notch stays open and shows "Copied".
+> - Right-click any card to delete it.
+>
+> 这是 Lakr233 的 NotchDrop 的分支版本，增加了"文字暂存"功能：复制的文字也能放进刘海里，随时点一下重新复制。
+>
+> To use it, build it from source with the steps in [Building from Source](#-building-from-source) below.
+
 [简体中文 🇨🇳](./Resources/i18n/zh-Hans/README.md)
 
 [![App Store Icon](./Resources/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg)](https://apps.apple.com/app/notchdrop/id6529528324)
