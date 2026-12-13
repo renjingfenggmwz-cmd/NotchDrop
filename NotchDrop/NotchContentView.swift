@@ -19,6 +19,7 @@ struct NotchContentView: View {
             case .normal:
                 HStack(spacing: vm.spacing) {
                     ShareView(vm: vm, type: .airdrop)
+                    PasteView(vm: vm)
                     TrayView(vm: vm)
                 }
                 .transition(.scale(scale: 0.8).combined(with: .opacity))

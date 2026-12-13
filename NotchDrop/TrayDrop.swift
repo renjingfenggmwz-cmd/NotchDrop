@@ -55,10 +55,21 @@ class TrayDrop: ObservableObject {
     @PublishedPersist(key: "customStorageTimeUnit", defaultValue: .days)
     var customStorageTimeUnit: CustomstorageTimeUnit
 
+    @PublishedPersist(key: "autoSaveClipboard", defaultValue: false)
+    var autoSaveClipboard: Bool
+
     @Published var isLoading: Int = 0
 
     func load(_ providers: [NSItemProvider]) {
         assert(!Thread.isMainThread)
+        // Dragged text becomes a text item; everything else stays a file.
+        providers
+            .filter(\.isPlainText)
+            .compactMap { $0.loadPlainText() }
+            .forEach { saveText($0) }
+        let providers = providers.filter { !$0.isPlainText }
+        guard !providers.isEmpty else { return }
+
         DispatchQueue.main.asyncAndWait { isLoading += 1 }
         guard let urls = providers.interfaceConvert() else {
             DispatchQueue.main.asyncAndWait { isLoading -= 1 }

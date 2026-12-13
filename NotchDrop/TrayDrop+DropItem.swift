@@ -21,10 +21,15 @@ extension TrayDrop {
         let copiedDate: Date
         let workspacePreviewImageData: Data
 
+        /// The copied text, for items made from text instead of a file.
+        /// Optional, so items saved by older versions still load.
+        let text: String?
+
         init(url: URL) throws {
             assert(!Thread.isMainThread)
 
             id = UUID()
+            text = nil
             fileName = url.lastPathComponent
 
             size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0

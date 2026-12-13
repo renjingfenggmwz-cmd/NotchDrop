@@ -28,6 +28,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         isLaunchedAtLogin = LaunchAtLogin.wasLaunchedAtLogin
 
         _ = EventMonitors.shared
+        _ = ClipboardWatcher.shared
         let timer = Timer.scheduledTimer(
             withTimeInterval: 1,
             repeats: true

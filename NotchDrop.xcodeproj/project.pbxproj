@@ -44,6 +44,8 @@
 		50CB767E2C3BC8880070D5E6 /* NotchViewModel+Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50CB767D2C3BC8880070D5E6 /* NotchViewModel+Events.swift */; };
 		50E26E272C3AF5E9007CF247 /* TrayDrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E26E262C3AF5E9007CF247 /* TrayDrop.swift */; };
 		50E26E292C3AF67B007CF247 /* TrayDrop+DropItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E26E282C3AF67B007CF247 /* TrayDrop+DropItem.swift */; };
+		116757B02B9648F4B2F49B1D /* TrayDrop+PasteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C524FC6449B4B0890736D61 /* TrayDrop+PasteView.swift */; };
+		A6D00C9BE5364DE88B892E31 /* TrayDrop+Text.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00770222B072412EB455FE06 /* TrayDrop+Text.swift */; };
 		50EFDB522C3BF7B4002D3E0F /* Ext+NSImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EFDB512C3BF7B4002D3E0F /* Ext+NSImage.swift */; };
 		60AD62872C579F4400299297 /* NotchSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60AD62862C579F4400299297 /* NotchSettingsView.swift */; };
 /* End PBXBuildFile section */
@@ -80,6 +82,8 @@
 		50D7EFF22C3E484C005AC04E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		50E26E262C3AF5E9007CF247 /* TrayDrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrayDrop.swift; sourceTree = "<group>"; };
 		50E26E282C3AF67B007CF247 /* TrayDrop+DropItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrayDrop+DropItem.swift"; sourceTree = "<group>"; };
+		1C524FC6449B4B0890736D61 /* TrayDrop+PasteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrayDrop+PasteView.swift"; sourceTree = "<group>"; };
+		00770222B072412EB455FE06 /* TrayDrop+Text.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrayDrop+Text.swift"; sourceTree = "<group>"; };
 		50EFDB512C3BF7B4002D3E0F /* Ext+NSImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Ext+NSImage.swift"; sourceTree = "<group>"; };
 		60AD62862C579F4400299297 /* NotchSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchSettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -148,6 +152,8 @@
 				504381AB2C3A95BD000ED325 /* EventMonitors.swift */,
 				50E26E262C3AF5E9007CF247 /* TrayDrop.swift */,
 				50E26E282C3AF67B007CF247 /* TrayDrop+DropItem.swift */,
+				1C524FC6449B4B0890736D61 /* TrayDrop+PasteView.swift */,
+				00770222B072412EB455FE06 /* TrayDrop+Text.swift */,
 				5044EE982C3B069200071C5C /* TrayDrop+View.swift */,
 				5044EEA12C3B126F00071C5C /* TrayDrop+DropItemView.swift */,
 				5044EEA32C3B140F00071C5C /* Ext+URL.swift */,
@@ -271,6 +277,8 @@
 				504381A42C3A8C7E000ED325 /* NotchWindowController.swift in Sources */,
 				504381B12C3AE0B6000ED325 /* NotchHeaderView.swift in Sources */,
 				50E26E292C3AF67B007CF247 /* TrayDrop+DropItem.swift in Sources */,
+				116757B02B9648F4B2F49B1D /* TrayDrop+PasteView.swift in Sources */,
+				A6D00C9BE5364DE88B892E31 /* TrayDrop+Text.swift in Sources */,
 				504381A22C3A8BE0000ED325 /* Ext+NSScreen.swift in Sources */,
 				5044EEA42C3B140F00071C5C /* Ext+URL.swift in Sources */,
 				5044EE992C3B069200071C5C /* TrayDrop+View.swift in Sources */,
