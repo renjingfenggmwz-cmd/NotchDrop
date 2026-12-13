@@ -24,7 +24,31 @@ extension NSItemProvider {
         return temp
     }
 
+    /// True when this drag is a card from our own tray.
+    var isTrayItem: Bool {
+        hasItemConformingToTypeIdentifier(UTType.notchDropTrayItem.identifier)
+    }
+
+    /// The stored file of a card dragged from our own tray, if it still exists.
+    func trayItemStorageURL() -> URL? {
+        assert(!Thread.isMainThread)
+        guard isTrayItem else { return nil }
+        var id: UUID?
+        let sem = DispatchSemaphore(value: 0)
+        _ = loadDataRepresentation(forTypeIdentifier: UTType.notchDropTrayItem.identifier) { data, _ in
+            if let data, let text = String(data: data, encoding: .utf8) { id = UUID(uuidString: text) }
+            sem.signal()
+        }
+        sem.wait()
+        guard let id else { return nil }
+        let url = DispatchQueue.main.sync { TrayDrop.shared.items.first { $0.id == id }?.storageURL }
+        guard let url, FileManager.default.fileExists(atPath: url.path) else { return nil }
+        return url
+    }
+
     func convertToFilePathThatIsWhatWeThinkItWillWorkWithNotchDrop() -> URL? {
+        // A card from our tray: use the real stored file, not the file promise.
+        if let stored = trayItemStorageURL() { return stored }
         var url: URL?
         let sem = DispatchSemaphore(value: 0)
         _ = loadObject(ofClass: URL.self) { item, _ in

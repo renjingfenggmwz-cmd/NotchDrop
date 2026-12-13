@@ -55,13 +55,26 @@ extension TrayDrop.DropItem: Transferable {
         let importingBehavior: @Sendable (ReceivedTransferredFile) async throws -> TrayDrop.DropItem = { _ in
             fatalError()
         }
-        return FileRepresentation(
+        FileRepresentation(
             contentType: .data,
             shouldAttemptToOpenInPlace: true,
             exporting: exportingBehavior,
             importing: importingBehavior
         )
+        // A private tag with the item's id, seen only by NotchDrop itself.
+        // When a card is dropped on AirDrop (or back on the tray), we use the
+        // stored file directly instead of waiting for the file promise above,
+        // which can still be an empty folder at drop time.
+        DataRepresentation(exportedContentType: .notchDropTrayItem) { item in
+            Data(item.id.uuidString.utf8)
+        }
+        .visibility(.ownProcess)
     }
+}
+
+extension UTType {
+    /// Declared in Info.plist (UTExportedTypeDeclarations).
+    static let notchDropTrayItem = UTType(exportedAs: "wiki.qaq.NotchDrop.tray-item", conformingTo: .data)
 }
 
 extension TrayDrop.DropItem {

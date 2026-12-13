@@ -59,6 +59,10 @@ class TrayDrop: ObservableObject {
 
     func load(_ providers: [NSItemProvider]) {
         assert(!Thread.isMainThread)
+        // A card dragged from the tray and dropped back on it: nothing to add.
+        let providers = providers.filter { !$0.isTrayItem }
+        guard !providers.isEmpty else { return }
+
         DispatchQueue.main.asyncAndWait { isLoading += 1 }
         guard let urls = providers.interfaceConvert() else {
             DispatchQueue.main.asyncAndWait { isLoading -= 1 }
