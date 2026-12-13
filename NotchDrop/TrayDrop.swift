@@ -62,12 +62,14 @@ class TrayDrop: ObservableObject {
 
     func load(_ providers: [NSItemProvider]) {
         assert(!Thread.isMainThread)
+        // A card dragged from the tray and dropped back on it: nothing to add.
+        let incoming = providers.filter { !$0.isTrayItem }
         // Dragged text becomes a text item; everything else stays a file.
-        providers
+        incoming
             .filter(\.isPlainText)
             .compactMap { $0.loadPlainText() }
             .forEach { saveText($0) }
-        let providers = providers.filter { !$0.isPlainText }
+        let providers = incoming.filter { !$0.isPlainText }
         guard !providers.isEmpty else { return }
 
         DispatchQueue.main.asyncAndWait { isLoading += 1 }
