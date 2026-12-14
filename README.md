@@ -38,7 +38,9 @@ For Developers: You can use [NotchNotification](https://github.com/Lakr233/Notch
 
 ## 🚀 Usage
 
-Download the latest version from [Releases](https://github.com/Lakr233/NotchDrop/releases).
+This fork has no ready-made download yet. Build it yourself with the steps in [Building from Source](#-building-from-source) below.
+
+The download in the [original Releases](https://github.com/Lakr233/NotchDrop/releases) is the official version, without text clips.
 
 ## 🔨 Building from Source
 
@@ -52,9 +54,12 @@ Download the latest version from [Releases](https://github.com/Lakr233/NotchDrop
 
 This creates a production-optimized build that you can use daily on your Mac.
 
+> [!TIP]
+> If you already have NotchDrop from the App Store, quit it first. Otherwise both versions may try to use the notch at the same time.
+
 1. Clone the repository:
 ```bash
-git clone https://github.com/Lakr233/NotchDrop.git
+git clone https://github.com/renjingfenggmwz-cmd/NotchDrop.git
 cd NotchDrop
 ```
 
